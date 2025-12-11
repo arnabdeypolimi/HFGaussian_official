@@ -1,0 +1,43 @@
+name: 'pose_model_all' 
+
+stage1_ckpt: 'experiments/good_model_final_stage1_0722/ckpt/good_model_final_stage1_final.pth'
+restore_ckpt: None 
+lr: 0.0002 #0.0002
+wdecay: 1e-5
+batch_size: 4
+num_steps: 100000
+
+dataset:
+  source_id: [0, 1]
+  train_novel_id: [2, 3, 4]
+  val_novel_id: [3]
+  image_scale: 1.0
+  use_hr_img: False # True for HR images by default
+  use_processed_data: True
+  data_root: '/THuman2.1_Release/good_models'
+  feature: 'densepose'
+  feature_size: 16
+
+raft:
+  mixed_precision: True
+  train_iters: 3
+  val_iters: 3
+  encoder_dims: [32, 48, 96]
+  hidden_dims: [96, 96, 96]
+
+gsnet:
+  encoder_dims: [32, 48, 96]
+  decoder_dims: [48, 64, 96]
+  parm_head_dim: 32
+
+record:
+  loss_freq: 500
+  eval_freq: 2500
+
+pose_point:
+    network:  'pose_model' #'PointTrans' #'PointNet' # #  , 'pose_model'
+    num_points: 2048
+    sensor_sizeH: 512
+    sensor_sizeW: 512
+    num_joints: 19
+    joint_type: '3D'
